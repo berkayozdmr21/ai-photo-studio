@@ -1,0 +1,13 @@
+# Ağır yapay zekâ modelleri (opsiyonel). kur.ps1 -Ai ile kurulur.
+# Önce torch'u kur (kur.ps1 GPU varsa cu124, yoksa CPU wheel seçer).
+torch
+torchvision
+onnxruntime            # GPU için: onnxruntime-gpu
+rembg>=2.0.57          # arka plan (u2netp / isnet / birefnet-lite)
+simple-lama-inpainting # LaMa (nesne silme)
+transformers>=4.40     # SAM
+realesrgan             # yükseltme (basicsr ile; yeni torchvision'da kırılabilir)
+basicsr
+# Yalnızca GPU >= 8 GB (metinle düzenleme): Qwen-Image-Edit / FLUX.2 klein 4B
+diffusers>=0.35
+accelerate

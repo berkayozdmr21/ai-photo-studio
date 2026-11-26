@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.log
+kurulum-log.txt
+# model weights and temporary results are downloaded/created at runtime
+ai-sunucu/veri/
+.DS_Store
+Thumbs.db

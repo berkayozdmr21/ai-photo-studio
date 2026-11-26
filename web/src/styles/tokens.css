@@ -1,0 +1,86 @@
+/* Atölye — tasarım token'ları. Tek vurgu: Kızıl (vermilyon). Palet: kâğıt + mürekkep. */
+:root {
+  color-scheme: light;
+  /* Yüzeyler (kâğıt) */
+  --bg: #F4EFE6;          /* sayfa */
+  --surface: #FBF8F2;     /* paneller */
+  --surface-2: #EDE6D8;   /* girdi, hover */
+  --canvas: #E4DCCB;      /* çalışma alanı arka planı */
+  --line: #CFC5B1;        /* ince çizgi */
+  --line-strong: #1B1A17; /* mürekkep çizgi */
+  /* Metin (mürekkep) */
+  --ink: #1B1A17;         /* ana metin  — kontrast ~15:1 */
+  --ink-2: #4A463E;       /* ikincil    — ~8:1 */
+  --ink-3: #6B655A;       /* üçüncül    — ~4.9:1 (yalnız ≥14px) */
+  /* Vurgu (tek canlı renk) */
+  --accent: #D2401C;      /* beyaz üstünde 4.7:1 */
+  --accent-hover: #B93415;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #F6DDD3; /* seçili arka plan */
+  /* Durum */
+  --ok: #2F6B3F;
+  --warn: #8A5A00;
+  --danger: #A3261A;
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink);
+
+  /* Tipografi */
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-ui: "Instrument Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs-xs: 12px; --fs-sm: 13px; --fs-md: 15px; --fs-lg: 18px;
+  --fs-xl: 24px; --fs-2xl: 36px; --fs-3xl: clamp(40px, 7vw, 76px);
+  --lh-tight: 1.1; --lh-body: 1.5;
+
+  /* Boşluk (4px tabanı) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 72px;
+
+  /* Şekil: kâğıt köşesi — küçük yarıçap, belirgin kenarlık, sert gölge */
+  --r-1: 3px; --r-2: 6px; --r-3: 10px;
+  --bw: 1.5px;
+  --shadow-hard: 3px 3px 0 var(--ink);
+  --shadow-soft: 0 8px 24px rgba(27, 26, 23, .12);
+
+  /* Boyutlar */
+  --hit: 44px;            /* dokunmatik asgari hedef */
+  --hit-desktop: 36px;
+  --toolbar-w: 56px; --panel-w: 320px; --topbar-h: 52px;
+
+  /* Hareket */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --t-fast: 120ms; --t-med: 220ms; --t-slow: 420ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1A1815;
+  --surface: #232019;
+  --surface-2: #2E2A22;
+  --canvas: #12100E;
+  --line: #3D382D;
+  --line-strong: #EDE6D9;
+  --ink: #EDE6D9;
+  --ink-2: #C4BCAC;
+  --ink-3: #A39B8A;
+  --accent: #FF6A3D;
+  --accent-hover: #FF8460;
+  --accent-ink: #1A1815;
+  --accent-soft: #4A2A1E;
+  --ok: #7FC48F; --warn: #E0B04A; --danger: #FF8A7A;
+  --shadow-hard: 3px 3px 0 var(--ink);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, .5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1A1815; --surface: #232019; --surface-2: #2E2A22; --canvas: #12100E;
+    --line: #3D382D; --line-strong: #EDE6D9; --ink: #EDE6D9; --ink-2: #C4BCAC; --ink-3: #A39B8A;
+    --accent: #FF6A3D; --accent-hover: #FF8460; --accent-ink: #1A1815; --accent-soft: #4A2A1E;
+    --ok: #7FC48F; --warn: #E0B04A; --danger: #FF8A7A;
+    --shadow-soft: 0 8px 24px rgba(0, 0, 0, .5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-med: 0ms; --t-slow: 0ms; }
+}

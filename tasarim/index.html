@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atölye — Fotoğrafını elinle ya da yazarak düzenle</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="sr" href="#main">İçeriğe geç</a>
+<div class="hero">
+  <header class="nav">
+    <div class="logo"><i></i>Atölye</div>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="theme" aria-label="Temayı değiştir"><svg class="ic"><use href="#i-moon"/></svg></button>
+    <a class="btn" href="editor.html">Boş tuvalle başla</a>
+  </header>
+
+  <main id="main">
+    <div class="hero-grid">
+      <section>
+        <h1>Fotoğrafını <em>elinle</em> düzenle. Ya da <em>yaz</em>, o yapsın.</h1>
+        <p class="lead">Fırça, silgi, kırpma, katmanlar… hepsi burada. Takıldığın yerde ne istediğini bir cümleyle yaz: “arkadaki direği sil”. Sonucu önce görür, beğenmezsen geri alırsın.</p>
+        <ol class="steps">
+          <li><b>Yükle</b>Bilgisayardan veya telefondan</li>
+          <li><b>Düzenle</b>Araçlarla ya da yazarak</li>
+          <li><b>Önizle</b>Önce/sonra, tek tıkla geri al</li>
+          <li><b>İndir</b>PNG, JPG veya WebP</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="up">
+        <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="upd">
+          <svg class="ic" style="width:40px;height:40px"><use href="#i-upload"/></svg>
+          <h2 id="up">Fotoğrafını buraya bırak</h2>
+          <p id="upd">veya seçmek için dokun · JPG, PNG, WebP · en çok 25 MB</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+            <a class="btn btn-primary btn-lg" href="editor.html"><svg class="ic"><use href="#i-image"/></svg>Fotoğraf seç</a>
+            <a class="btn btn-lg desk-only-flex" href="editor.html?demo=1">Örnek fotoğrafla dene</a>
+          </div>
+        </div>
+        <p class="privacy">Fotoğrafın yalnızca düzenleme için kullanılır. Basit işlemler cihazında kalır; yapay zekâ işlemleri için geçici olarak sunucuya gider ve işlem bitince silinir. <a href="#" style="color:inherit">Gizlilik ayrıntısı</a></p>
+        <div class="examples" aria-label="Örnek komutlar">
+          <span class="chip">“Gökyüzünü daha sıcak yap”</span>
+          <span class="chip">“Arka planı kaldır”</span>
+          <span class="chip">“Çözünürlüğü 2 katına çıkar”</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="sample-row" aria-label="Neler yapabilirsin">
+      <article class="card"><h3>Elle tam kontrol</h3><p>Sol tarafta dokuz araç, sağda katman ve ayarlar. Hepsinin yanında kısayol harfi yazar.</p></article>
+      <article class="card"><h3>Yazarak düzenle</h3><p>Komut kutusu hep altta. Ne yapılacağını yazarsın; ilerlemeyi adım adım izlersin.</p></article>
+      <article class="card"><h3>Hiçbir şey kaybolmaz</h3><p>Her adım geçmişe kaydolur. İstediğin adıma dönersin; orijinal her zaman saklıdır.</p></article>
+    </section>
+  </main>
+</div>
+<script src="icons.js"></script>
+<script>
+var t=document.getElementById('theme');
+t.onclick=function(){var d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;t.firstElementChild.firstElementChild.setAttribute('href',n==='dark'?'#i-sun':'#i-moon');};
+var drop=document.getElementById('drop');
+['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over');if(e==='drop')location.href='editor.html?demo=1'})});
+</script>
+</body>
+</html>

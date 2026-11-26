@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atölye — Editör</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="logo" href="index.html" aria-label="Atölye ana sayfa"><i></i><span class="desk-only">Atölye</span></a>
+    <span class="fname desk-only">gun-batimi.jpg · 4000×3000</span>
+    <span class="sep desk-only"></span>
+    <button class="icon-btn" id="undo" aria-label="Geri al (Ctrl+Z)" disabled><svg class="ic"><use href="#i-undo"/></svg></button>
+    <button class="icon-btn" id="redo" aria-label="İleri al (Ctrl+Shift+Z)" disabled><svg class="ic"><use href="#i-redo"/></svg></button>
+    <button class="icon-btn" id="cmp" aria-label="Önce / sonra karşılaştır" aria-pressed="false"><svg class="ic"><use href="#i-compare"/></svg></button>
+    <span class="grow"></span>
+    <button class="icon-btn" id="theme" aria-label="Temayı değiştir"><svg class="ic"><use href="#i-moon"/></svg></button>
+    <button class="btn btn-ghost mobile-only" id="drawer" aria-expanded="false" aria-controls="side"><svg class="ic"><use href="#i-sliders"/></svg>Panel</button>
+    <button class="btn btn-primary" id="dl"><svg class="ic"><use href="#i-download"/></svg>İndir</button>
+  </header>
+
+  <nav class="tools" aria-label="Araçlar" id="tools"></nav>
+
+  <main class="stage">
+    <div class="optbar" id="opt" aria-live="polite"></div>
+    <div class="viewport" id="vp">
+      <div class="sheet" id="sheet">
+        <div class="pic-wrap" id="before"></div>
+        <div class="pic-wrap after" id="after" hidden></div>
+        <div class="divider" id="div" hidden></div>
+        <span class="tagpill" id="tb" style="left:8px" hidden>ÖNCE</span>
+        <span class="tagpill" id="ta" style="right:8px" hidden>SONRA</span>
+        <div class="scan" id="scan"></div>
+      </div>
+    </div>
+
+    <section class="ai" aria-labelledby="aih">
+      <div class="ai-head"><h2 id="aih">Yaz, o yapsın</h2><small>Ne istediğini kendi cümlenle anlat</small></div>
+      <form class="ai-box" id="form">
+        <label class="sr" for="prompt">Yapay zekâya komut</label>
+        <textarea id="prompt" rows="1" placeholder="Örn: Arkadaki direği sil ve gökyüzünü daha sıcak yap"></textarea>
+        <button class="btn btn-primary" type="submit"><svg class="ic"><use href="#i-send"/></svg><span class="desk-only">Uygula</span></button>
+      </form>
+      <div class="ai-chips" id="chips" aria-label="Örnek komutlar"></div>
+      <div class="progress" id="prog" role="status">
+        <b id="pmsg">Hazırlanıyor…</b>
+        <div class="bar"><i id="pbar"></i></div>
+        <div class="stages" id="stg"><span>Anlama</span><span>Maske</span><span>Düzenleme</span><span>Bitiş</span></div>
+        <button class="btn btn-ghost" id="cancel" style="margin-top:8px">İptal et</button>
+      </div>
+      <div class="result" id="res"><svg class="ic" style="color:var(--ok)"><use href="#i-check"/></svg><p><b>Hazır.</b> Önce/sonra görünümünde bak; beğenmezsen geri al.</p><button class="btn btn-primary" id="keep">Beğendim</button><button class="btn" id="revert">Geri al</button></div>
+      <div class="banner" id="err" role="alert"><svg class="ic"><use href="#i-alert"/></svg><div><b>Bu komutu uygulayamadım.</b>Sunucuya ulaşılamadı. Fotoğrafın değişmedi.<div style="margin-top:8px"><button class="btn" id="retry"><svg class="ic"><use href="#i-retry"/></svg>Tekrar dene</button></div></div></div>
+      <div class="ai-mode desk-only"><button class="btn btn-ghost" id="failDemo" style="min-height:28px;font-size:12px">Hata durumunu göster</button></div>
+    </section>
+
+    <footer class="statusbar">
+      <div class="zoom">
+        <button class="icon-btn" id="zo" aria-label="Uzaklaştır"><svg class="ic"><use href="#i-zoom-out"/></svg></button>
+        <span id="zv" style="min-width:5ch;text-align:center">100%</span>
+        <button class="icon-btn" id="zi" aria-label="Yakınlaştır"><svg class="ic"><use href="#i-zoom-in"/></svg></button>
+      </div>
+      <span class="grow"></span><span class="hide-m" id="hist">Geçmiş: 1 adım</span>
+    </footer>
+  </main>
+
+  <aside class="side" id="side" aria-label="Paneller">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" aria-selected="true" data-p="layers"><svg class="ic"><use href="#i-layers"/></svg>Katmanlar</button>
+      <button role="tab" aria-selected="false" data-p="adj"><svg class="ic"><use href="#i-sliders"/></svg>Ayarlar</button>
+      <button role="tab" aria-selected="false" data-p="fx"><svg class="ic"><use href="#i-filter"/></svg>Filtreler</button>
+    </div>
+    <div class="pane on" id="p-layers" role="tabpanel">
+      <h3>Katmanlar</h3>
+      <div id="layerList"></div>
+      <button class="btn" id="addLayer" style="width:100%;justify-content:center"><svg class="ic"><use href="#i-plus"/></svg>Yeni katman</button>
+    </div>
+    <div class="pane" id="p-adj" role="tabpanel">
+      <h3>Işık</h3>
+      <div class="field"><label for="a-b">Parlaklık</label><input id="a-b" type="range" min="50" max="150" value="100"><output>0</output></div>
+      <div class="field"><label for="a-c">Karşıtlık</label><input id="a-c" type="range" min="50" max="150" value="100"><output>0</output></div>
+      <h3>Renk</h3>
+      <div class="field"><label for="a-s">Doygunluk</label><input id="a-s" type="range" min="0" max="200" value="100"><output>0</output></div>
+      <div class="field"><label for="a-w">Sıcaklık</label><input id="a-w" type="range" min="0" max="60" value="0"><output>0</output></div>
+      <h3>Detay</h3>
+      <div class="field"><label for="a-bl">Bulanıklık</label><input id="a-bl" type="range" min="0" max="8" step=".5" value="0"><output>0</output></div>
+      <button class="btn btn-ghost" id="reset">Ayarları sıfırla</button>
+    </div>
+    <div class="pane" id="p-fx" role="tabpanel">
+      <h3>Hazır görünümler</h3>
+      <div class="filters" id="fxList"></div>
+    </div>
+  </aside>
+</div>
+<dialog id="dlg" aria-labelledby="dh">
+  <h2 id="dh">Fotoğrafı indir</h2>
+  <b style="font-size:13px">Biçim</b>
+  <div class="seg" id="fmt"><button aria-pressed="true">PNG</button><button aria-pressed="false">JPG</button><button aria-pressed="false">WebP</button></div>
+  <div class="field" style="grid-template-columns:70px 1fr 40px"><label for="q">Kalite</label><input id="q" type="range" min="40" max="100" value="92"><output>92</output></div>
+  <p style="font-size:13px;color:var(--ink-2)">Tahmini boyut: <span style="font-family:var(--font-mono)">2,4 MB</span> · 4000×3000 px</p>
+  <div class="row-end"><button class="btn" id="dcancel">Vazgeç</button><button class="btn btn-primary" id="dgo"><svg class="ic"><use href="#i-download"/></svg>İndir</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="icons.js"></script>
+<script src="scene.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>
